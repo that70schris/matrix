@@ -25,7 +25,7 @@ final class MatrixScreenSaverView: ScreenSaverView {
     private let glyphs = Array("日ﾊﾐﾋｰｳｼﾅﾓﾆｻﾜﾂｵﾘｱﾎﾃﾏｹﾒｴｶﾑﾗｾﾈｽﾀﾇ012345789:・.=*+-<>|")
     private var columns: [RainColumn] = []
     private var lastTick: TimeInterval = 0
-    private var font = NSFont.monospacedSystemFont(ofSize: 16, weight: .regular)
+    private var font = NSFont(name: "Monaco", size: 16) ?? NSFont.monospacedSystemFont(ofSize: 16, weight: .regular)
     private var cellWidth: CGFloat = 14
     private var cellHeight: CGFloat = 19
 
