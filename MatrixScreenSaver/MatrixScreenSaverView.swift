@@ -2,9 +2,9 @@ import AppKit
 import ScreenSaver
 
 private enum MatrixPalette {
-    static let background = NSColor(calibratedRed: 0.005, green: 0.018, blue: 0.012, alpha: 1)
-    static let green = NSColor(calibratedRed: 0.18, green: 1.0, blue: 0.38, alpha: 1)
-    static let bright = NSColor(calibratedRed: 0.78, green: 1.0, blue: 0.84, alpha: 1)
+    static let background = NSColor(hex: "#010503")
+    static let green = NSColor(hex: "#2EFF61")
+    static let bright = NSColor(hex: "#C7FFD6")
 }
 
 private struct RainColumn {
@@ -125,6 +125,21 @@ final class MatrixScreenSaverView: ScreenSaverView {
                 string.draw(at: NSPoint(x: centeredX, y: CGFloat(row) * cellHeight), withAttributes: attributes)
             }
         }
+    }
+}
+
+private extension NSColor {
+    convenience init(hex: String) {
+        let value = hex.trimmingCharacters(in: CharacterSet(charactersIn: "#"))
+        var rgb: UInt64 = 0
+        Scanner(string: value).scanHexInt64(&rgb)
+
+        self.init(
+            calibratedRed: CGFloat((rgb >> 16) & 0xFF) / 255,
+            green: CGFloat((rgb >> 8) & 0xFF) / 255,
+            blue: CGFloat(rgb & 0xFF) / 255,
+            alpha: 1
+        )
     }
 }
 
